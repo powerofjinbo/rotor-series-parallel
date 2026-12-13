@@ -1,0 +1,39 @@
+PC-621 | Local verification of a partial result
+The registered checker for the full problem was not run. I could not access
+the gated task package. These are independent local checks of the formal
+supplement and rational tests, not a project verdict on the written proof.
+
+Lean 4.24.0, Mathlib v4.24.0 (f897ebcf72cd16f89ab4577d0c826cd14afaafc7).
+CPython 3.12.16. LEAN_PATH set to the Mathlib environment.
+
+$ python -I formal/assemble.py
+Single-file formal supplement matches the three modules.
+[exit 0]
+
+$ lean submission/Solution.lean
+'Rotor.Variance.moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.Variance.series_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.weighted_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.jacobi_order_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.Network.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.Network.path_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.Network.path_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+
+$ python -I tests/exact.py
+power_pairs passed
+ulc_pairs passed
+matrix_minors passed
+chorded_pentagon_covariances passed
+K5_two_terminal passed
+reversed_ratios passed
+{"K5_two_terminal": {"3": {"uniform": ["0", "71/108000", "157/36000", "157/36000", "71/108000"], "varying": ["59237/133650", "52749161/42099750", "3275554/3007125", "2085443/7016625", "5908/334125"]}, "4": {"uniform": ["0", "1039/1179648", "1859/589824", "211/98304", "13/49152"], "varying": ["7788353/15966720", "250251119/239500800", "2315977/3326400", "876583/5987520", "23/3168"]}, "5": {"uniform": ["0", "143/137200", "3387/1372000", "867/686000", "181/1372000"], "varying": ["494393462/955040625", "128425063/136434375", "161136298/318346875", "2352149/27286875", "15548/4244625"]}, "9": {"uniform": ["0", "10781/7762392", "13741/10349856", "871/2587464", "677/31049568"], "varying": ["5825103853/10086258105", "120039085576/151293871575", "36027031786/151293871575", "230507447/10086258105", "59116/96059601"]}}, "chorded_pentagon_covariances": {"3": "2091620505897/456707908234375", "4": "76469105/71735629088", "5": "460652089621/1435678259256003", "8": "2827881838941/124061041729000000"}, "matrix_minors": 31752, "power_pairs": 294, "reversed_ratios": ["9699690/612467", "16542119/1048576"], "ulc_pairs": 300}
+[exit 0]
+
+$ python -I tests/pentagon.py
+{"F": [2, 0, 1, 0, 1, 0, 0], "G": [0, 1, 0, 3, 0, 0, 0], "J": ["1", "3/2", "2", "1/2", "5/4", "7/4", "2"], "covariance_lower": "0.00269800403852168237", "covariance_upper": "0.00269800403852168238", "d": 5, "degree": 32, "unnormalized_error": "63771473120185266383219462279/542528875425344722389263966192068062823317504000000"}
+[exit 0]
+
+$ python -I tests/harmonic.py
+{"exact_match": true, "rational_sha256": {"00": "ec31054cd06c11e7a73dffc33a8d5082860f20ec5713fca62aaba7c8f00cbf4d", "01": "46f87c21b95efb2eab879f50a61a224e9fc75ee18911dee050081ecbe1185915", "10": "a6ed2d11ea28e64a04501fe779daa86a5f9837359d7d07feb19b2b28055c2336", "11": "3d9b695ca3d6034c79398bb5f8f73e941fcea98625d19a507eb0ea337d724d3e"}}
+[exit 0]

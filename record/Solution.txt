@@ -1,0 +1,7 @@
+'Rotor.Variance.moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.Variance.series_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.weighted_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.jacobi_order_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.Network.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.Network.path_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.Network.path_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
