@@ -14,3 +14,7 @@
 - 12:05–12:07. Reread the proof with attention to the zero-coupling limit, same-bond case, boundary behavior and mixtures. Ran the full reproduction sequence from the README with CPython 3.12.16 and Lean 4.24.0. For the Lean run the local wrapper set LEAN_PATH from Mathlib, then invoked lean on the single file. Assembly, the Lean check and all three exact scripts exited 0. See check_output.txt for the numerical and formal reports and trace/verification.jsonl for commands, times and hashes. This is local verification of a supplement. The registered verifier of the unrestricted problem was not run.
 
 The paper gives ten references and two further background papers. The earlier Commons papers and 2026 work were used for PC-621. This is not a frozen-date attempt at the counterexample problem on the benchmark. The public PC-621 statement is the basis for the claim.
+
+### Compatibility update
+
+At 14:12 UTC the Commons build [reported a no-progress simplification on line 666](https://github.com/OpenRSI-Foundation/physics-commons/issues/774#issuecomment-7673848496). The previous file had passed with Lean and Mathlib 4.24.0. Replaced that one tactic with an explicit statement of the pointwise inequality using `change`. Reassembled the supplement and reran all five local checks at 14:14 UTC. The outputs are byte-identical to the earlier local run. The mathematical statements, proof strategy and requested scope of review are unchanged.

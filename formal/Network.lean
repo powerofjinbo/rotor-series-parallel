@@ -137,7 +137,7 @@ theorem input_rising {M : Kernel} (ht : TP M) {w v : Vec} (hw : ∀ j, 0 ≤ w j
     (hv : Action M w v) : Rising (fun i => M i 0) v := by
   intro i j hij
   refine hasSum_le (fun k => ?_) ((hv i).mul_right (M j 0)) ((hv j).mul_left (M i 0))
-  dsimp
+  change (M i k * w k) * M j 0 ≤ M i 0 * (M j k * w k)
   rcases Nat.eq_zero_or_pos k with hk | hk
   · subst k
     exact le_of_eq (by ring)
